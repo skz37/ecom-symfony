@@ -1,0 +1,111 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}My Profile - Our Store{% endblock %}
+
+{% block body %}
+    <div class="container py-5">
+        <h1 class="fw-bold mb-4">My Profile</h1>
+
+        <div class="row g-4">
+            {# Left Sidebar #}
+            <div class="col-md-3">
+                <div class="card shadow-sm border-0">
+                    <div class="card-body text-center p-4">
+                        {# Avatar Placeholder #}
+                        <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center mx-auto mb-3" style="width: 80px; height: 80px; font-size: 2rem;">
+                            {{ app.user.fullName|first|upper }}
+                        </div>
+                        <h5 class="fw-bold mb-1">{{ app.user.fullName }}</h5>
+                        <p class="text-muted small mb-3">{{ app.user.email }}</p>
+
+                        <nav class="nav flex-column">
+                            <a class="nav-link active" href="{{ path('app_profile') }}">
+                                Profile Information
+                            </a>
+                            <a class="nav-link" href="#">
+                                My Orders
+                            </a>
+                            <a class="nav-link" href="#">
+                                Settings
+                            </a>
+                            <a class="nav-link text-danger" href="{{ path('app_logout') }}">
+                                Logout
+                            </a>
+                        </nav>
+                    </div>
+                </div>
+            </div>
+
+            {# Right Content #}
+            <div class="col-md-9">
+                {# Profile Information Card #}
+                <div class="card shadow-sm border-0 mb-4">
+                    <div class="card-header bg-white py-3">
+                        <h5 class="mb-0 fw-bold">Profile Information</h5>
+                    </div>
+                    <div class="card-body p-4">
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label text-muted small">Full Name</label>
+                                <p class="fw-bold">{{ app.user.fullName }}</p>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label text-muted small">Email</label>
+                                <p class="fw-bold">{{ app.user.email }}</p>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label text-muted small">Phone</label>
+                                <p class="fw-bold text-muted">Not provided</p>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label text-muted small">Address</label>
+                                <p class="fw-bold text-muted">Not provided</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                {# Order History Section #}
+                <div class="card shadow-sm border-0">
+                    <div class="card-header bg-white py-3">
+                        <h5 class="mb-0 fw-bold">Order History</h5>
+                    </div>
+                    <div class="card-body p-0">
+                        <div class="table-responsive">
+                            <table class="table table-hover mb-0">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>Order #</th>
+                                        <th>Date</th>
+                                        <th>Status</th>
+                                        <th>Total</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td class="fw-bold">#ORD-001</td>
+                                        <td>2026-05-20</td>
+                                        <td><span class="badge bg-success">Delivered</span></td>
+                                        <td>$129.99</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="fw-bold">#ORD-002</td>
+                                        <td>2026-05-18</td>
+                                        <td><span class="badge bg-warning text-dark">Shipped</span></td>
+                                        <td>$79.50</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="fw-bold">#ORD-003</td>
+                                        <td>2026-05-15</td>
+                                        <td><span class="badge bg-info text-dark">Processing</span></td>
+                                        <td>$249.00</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

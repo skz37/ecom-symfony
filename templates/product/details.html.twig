@@ -1,0 +1,73 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ product.name }} - Our Store{% endblock %}
+
+{% block body %}
+    <div class="container py-5">
+        <div class="row g-5">
+            {# Left Column - Product Image #}
+            <div class="col-md-6">
+                <img src="{{ asset('images/' ~ product.image) }}" class="img-fluid rounded shadow" alt="{{ product.name }}" style="width: 100%; object-fit: cover;">
+            </div>
+
+            {# Right Column - Product Info #}
+            <div class="col-md-6">
+                {# Breadcrumb #}
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="{{ path('app_home') }}">Home</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">Product Details</li>
+                    </ol>
+                </nav>
+
+                <span class="badge bg-secondary mb-3">{{ product.category.name }}</span>
+                <h1 class="fw-bold mb-3">{{ product.name }}</h1>
+                <h3 class="text-primary mb-4">${{ product.price }}</h3>
+                <p class="text-muted mb-4">{{ product.description }}</p>
+
+                {# Add to Cart Form #}
+                <form method="POST" action="{{ path('app_cart_add', {id: product.id}) }}" class="mb-4">
+                    <div class="row g-3 align-items-end">
+                        <div class="col-auto">
+                            <label for="quantity" class="form-label fw-bold">Quantité</label>
+                            <input type="number" name="quantity" id="quantity" class="form-control" value="1" min="1" max="10" style="width: 80px;">
+                        </div>
+                        <div class="col-auto">
+                            <button type="submit" class="btn btn-primary btn-lg">
+                                Ajouter au Panier
+                            </button>
+                        </div>
+                    </div>
+                </form>
+
+                <a href="{{ path('app_products') }}" class="btn btn-outline-secondary">
+                    &larr; Continuer les achats
+                </a>
+
+                <hr class="my-4">
+
+                {# Extra Info #}
+                <table class="table table-borderless">
+                    <tbody>
+                        <tr>
+                            <th class="text-muted ps-0" style="width: 140px;">SKU</th>
+                            <td>PRD-{{ product.id }}</td>
+                        </tr>
+                        <tr>
+                            <th class="text-muted ps-0">Availability</th>
+                            <td><span class="text-success fw-bold">In Stock</span></td>
+                        </tr>
+                        <tr>
+                            <th class="text-muted ps-0">Category</th>
+                            <td>
+                                <a href="{{ path('app_products_by_category', {slug: product.category.slug}) }}">
+                                    {{ product.category.name }}
+                                </a>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+{% endblock %}

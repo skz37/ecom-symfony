@@ -1,0 +1,76 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Checkout - Our Store{% endblock %}
+
+{% block body %}
+<div class="container py-5">
+    <h1 class="fw-bold mb-4">Checkout</h1>
+
+    <div class="row g-4">
+        {# Order Summary #}
+        <div class="col-lg-7">
+            <div class="card shadow-sm border-0 mb-4">
+                <div class="card-header bg-white py-3">
+                    <h5 class="mb-0 fw-bold">Récapitulatif de la commande</h5>
+                </div>
+                <div class="card-body p-0">
+                    <table class="table align-middle mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Produit</th>
+                                <th>Qté</th>
+                                <th class="text-end">Total</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for item in items %}
+                                <tr>
+                                    <td>{{ item.product.name }}</td>
+                                    <td>{{ item.quantity }}</td>
+                                    <td class="text-end fw-bold">${{ (item.product.price * item.quantity)|number_format(2) }}</td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            {# Confirm button #}
+            <form action="{{ path('app_checkout_confirm') }}" method="POST">
+                <button type="submit" class="btn btn-success btn-lg w-100">
+                    Confirmer la commande
+                </button>
+            </form>
+            <a href="{{ path('app_cart') }}" class="btn btn-outline-secondary w-100 mt-2">
+                &larr; Retour au panier
+            </a>
+        </div>
+
+        {# Price breakdown #}
+        <div class="col-lg-5">
+            <div class="card shadow-sm border-0">
+                <div class="card-body p-4">
+                    <h5 class="fw-bold mb-4">Résumé des prix</h5>
+                    <div class="d-flex justify-content-between mb-2">
+                        <span class="text-muted">Sous-total</span>
+                        <span>${{ subtotal|number_format(2) }}</span>
+                    </div>
+                    <div class="d-flex justify-content-between mb-2">
+                        <span class="text-muted">Livraison</span>
+                        <span>${{ shipping }}</span>
+                    </div>
+                    <div class="d-flex justify-content-between mb-3">
+                        <span class="text-muted">Taxes (8%)</span>
+                        <span>${{ tax|number_format(2) }}</span>
+                    </div>
+                    <hr>
+                    <div class="d-flex justify-content-between">
+                        <span class="fw-bold fs-5">Total</span>
+                        <span class="fw-bold fs-5 text-primary">${{ total|number_format(2) }}</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

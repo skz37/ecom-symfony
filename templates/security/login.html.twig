@@ -1,0 +1,84 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Login / Register - Our Store{% endblock %}
+
+{% block body %}
+    <div class="container py-5">
+        <div class="row g-4">
+            {# Left Side - Login Form #}
+            <div class="col-md-6">
+                <div class="card shadow-sm border-0 h-100">
+                    <div class="card-body p-5">
+                        <h3 class="fw-bold mb-4">Login</h3>
+                        <p class="text-muted mb-4">Welcome back! Please login to your account.</p>
+
+                        {% if error %}
+                            <div class="alert alert-danger">
+                                {{ error.messageKey|trans(error.messageData, 'security') }}
+                            </div>
+                        {% endif %}
+
+                        <form action="{{ path('app_login') }}" method="POST">
+                            <div class="mb-3">
+                                <label for="inputEmail" class="form-label">Email address</label>
+                                <input type="email" name="_username" id="inputEmail" class="form-control" placeholder="you@example.com" value="{{ last_username }}" required autofocus>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="inputPassword" class="form-label">Password</label>
+                                <input type="password" name="_password" id="inputPassword" class="form-control" placeholder="Your password" required>
+                            </div>
+
+                            <div class="mb-3 form-check">
+                                <input type="checkbox" name="_remember_me" id="rememberMe" class="form-check-input">
+                                <label for="rememberMe" class="form-check-label">Remember me</label>
+                            </div>
+
+                            <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
+
+                            <button type="submit" class="btn btn-primary w-100 btn-lg">Login</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            {# Right Side - Registration Form #}
+            <div class="col-md-6">
+                <div class="card shadow-sm border-0 h-100 bg-light">
+                    <div class="card-body p-5">
+                        <h3 class="fw-bold mb-4">Register</h3>
+                        <p class="text-muted mb-4">Create a new account to get started.</p>
+
+                        {{ form_start(registrationForm, {'action': path('app_register'), 'method': 'POST', 'attr': {'class': ''}}) }}
+                            <div class="mb-3">
+                                {{ form_label(registrationForm.fullName, null, {'label_attr': {'class': 'form-label'}}) }}
+                                {{ form_widget(registrationForm.fullName, {'attr': {'class': 'form-control', 'placeholder': 'Your full name'}}) }}
+                                {{ form_errors(registrationForm.fullName) }}
+                            </div>
+
+                            <div class="mb-3">
+                                {{ form_label(registrationForm.email, null, {'label_attr': {'class': 'form-label'}}) }}
+                                {{ form_widget(registrationForm.email, {'attr': {'class': 'form-control', 'placeholder': 'you@example.com'}}) }}
+                                {{ form_errors(registrationForm.email) }}
+                            </div>
+
+                            <div class="mb-3">
+                                {{ form_label(registrationForm.plainPassword.first, 'Password', {'label_attr': {'class': 'form-label'}}) }}
+                                {{ form_widget(registrationForm.plainPassword.first, {'attr': {'class': 'form-control', 'placeholder': 'Choose a password'}}) }}
+                                {{ form_errors(registrationForm.plainPassword.first) }}
+                            </div>
+
+                            <div class="mb-3">
+                                {{ form_label(registrationForm.plainPassword.second, 'Confirm Password', {'label_attr': {'class': 'form-label'}}) }}
+                                {{ form_widget(registrationForm.plainPassword.second, {'attr': {'class': 'form-control', 'placeholder': 'Confirm your password'}}) }}
+                                {{ form_errors(registrationForm.plainPassword.second) }}
+                            </div>
+
+                            <button type="submit" class="btn btn-success w-100 btn-lg">Register</button>
+                        {{ form_end(registrationForm) }}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}
