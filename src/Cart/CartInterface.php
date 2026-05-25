@@ -10,7 +10,6 @@ interface CartInterface
 
     public function remove(int $productId): void;
 
-    /** @return CartItem[] */
     public function getItems(): array;
 
     public function clear(): void;

@@ -21,15 +21,15 @@ class CartItem
         return $this->quantity;
     }
 
-    public function setQuantity(int $quantity): static
+    public function setQuantity(int $qty): static
     {
-        $this->quantity = $quantity;
+        $this->quantity = $qty;
         return $this;
     }
 
-    public function increaseQuantity(int $amount): static
+    public function ajouterQte(int $montant): static
     {
-        $this->quantity += $amount;
+        $this->quantity += $montant;
         return $this;
     }
 }

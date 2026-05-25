@@ -4,12 +4,6 @@ namespace App\Cart;
 
 use App\Entity\Product;
 
-/**
- * Stratégie simulant la gestion du panier via une API externe.
- * Permet de valider le principe Open/Closed (SOLID) : CartHandler
- * fonctionne avec n'importe quelle implémentation de CartInterface
- * sans modification.
- */
 class ApiCart implements CartInterface
 {
     public function add(Product $product, int $quantity): void

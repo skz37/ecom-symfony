@@ -15,7 +15,7 @@ class RegistrationController extends AbstractController
 {
     public function __construct(
         private EntityManagerInterface $em,
-        private UserPasswordHasherInterface $passwordHasher,
+        private UserPasswordHasherInterface $hasher
     ) {}
 
     #[Route('/register', name: 'app_register')]
@@ -30,21 +30,20 @@ class RegistrationController extends AbstractController
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
-            $plainPassword = $form->get('plainPassword')->getData();
-            $user->setPassword($this->passwordHasher->hashPassword($user, $plainPassword));
+            $mdp = $form->get('plainPassword')->getData();
+            $user->setPassword($this->hasher->hashPassword($user, $mdp));
 
             $this->em->persist($user);
             $this->em->flush();
 
-            $this->addFlash('success', 'Compte créé avec succès. Vous pouvez vous connecter.');
-
+            $this->addFlash('success', 'Compte créé ! Vous pouvez maintenant vous connecter.');
             return $this->redirectToRoute('app_login');
         }
 
         return $this->render('security/login.html.twig', [
             'registrationForm' => $form,
-            'last_username' => '',
-            'error' => null,
+            'last_username'    => '',
+            'error'            => null,
         ]);
     }
 }

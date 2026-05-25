@@ -11,32 +11,30 @@ use Symfony\Component\Routing\Attribute\Route;
 
 class CartController extends AbstractController
 {
-    public function __construct(private CartHandler $cartHandler) {}
+    public function __construct(private CartHandler $cart) {}
 
     #[Route('/cart', name: 'app_cart')]
     public function index(): Response
     {
         return $this->render('cart/index.html.twig', [
-            'items' => $this->cartHandler->getItems(),
+            'items' => $this->cart->articles(),
         ]);
     }
 
     #[Route('/cart/add/{id}', name: 'app_cart_add', methods: ['POST'])]
-    public function add(Product $product, Request $request): Response
+    public function ajouterProduit(Product $product, Request $request): Response
     {
-        $quantity = max(1, (int) $request->request->get('quantity', 1));
-        $this->cartHandler->add($product, $quantity);
-
-        $this->addFlash('success', sprintf('"%s" ajouté au panier.', $product->getName()));
+        $qty = max(1, (int) $request->request->get('quantity', 1));
+        $this->cart->ajouter($product, $qty);
+        $this->addFlash('success', $product->getName() . ' ajouté au panier !');
 
         return $this->redirectToRoute('app_cart');
     }
 
     #[Route('/cart/remove/{id}', name: 'app_cart_remove')]
-    public function remove(int $id): Response
+    public function supprimerProduit(int $id): Response
     {
-        $this->cartHandler->remove($id);
-
+        $this->cart->supprimer($id);
         return $this->redirectToRoute('app_cart');
     }
 }

@@ -20,7 +20,6 @@ class AppFixtures extends Fixture
 
     public function load(ObjectManager $manager): void
     {
-        // 1. Create Default User (John Doe)
         $user = new User();
         $user->setEmail('john.doe@email.com');
         $user->setFullName('John Doe');
@@ -30,7 +29,6 @@ class AppFixtures extends Fixture
         $user->setPassword($hashedPassword);
         $manager->persist($user);
 
-        // 2. Create Categories
         $categoriesData = [
             ['name' => 'Electronics', 'slug' => 'electronics', 'desc' => 'Headphones, speakers, gadgets and more'],
             ['name' => 'Fashion', 'slug' => 'fashion', 'desc' => 'Clothing, accessories and footwear'],
@@ -53,9 +51,7 @@ class AppFixtures extends Fixture
             $categories[$data['slug']] = $category;
         }
 
-        // 3. Create Products
         $productsData = [
-            // Electronics
             [
                 'name' => 'Wireless Headphones',
                 'price' => 79.99,
@@ -138,7 +134,6 @@ class AppFixtures extends Fixture
                 'desc' => 'Feature-rich smartwatch with heart rate monitoring, GPS tracking, sleep analysis, and notifications display. Up to 7 days battery life.'
             ],
 
-            // Fashion
             [
                 'name' => 'Classic Leather Jacket',
                 'price' => 149.99,
@@ -149,7 +144,6 @@ class AppFixtures extends Fixture
                 'desc' => 'A timeless fashion piece, made from 100% genuine leather. Features premium zippers, comfortable inner lining, and multiple pockets. Perfect for smart-casual wear.'
             ],
 
-            // Home & Garden
             [
                 'name' => 'Smart Plant Sensor',
                 'price' => 34.99,
@@ -160,7 +154,6 @@ class AppFixtures extends Fixture
                 'desc' => 'Monitor your plant\'s health effortlessly. Measures soil moisture, ambient temperature, sunlight, and fertilizer levels. Connects to your smartphone.'
             ],
 
-            // Sports
             [
                 'name' => 'Yoga Mat Premium',
                 'price' => 29.99,
@@ -171,7 +164,6 @@ class AppFixtures extends Fixture
                 'desc' => 'Eco-friendly premium yoga mat. Extra thick for joint protection, non-slip textured surface, lightweight, and comes with a carrying strap.'
             ],
 
-            // Books
             [
                 'name' => 'Web Development Guide',
                 'price' => 24.99,

@@ -13,9 +13,8 @@ class HomeController extends AbstractController
     #[Route('/', name: 'app_home')]
     public function index(CategoryRepository $categoryRepository): Response
     {
-        $categories = $categoryRepository->findAll();
         return $this->render('home/index.html.twig', [
-            'categories' => $categories,
+            'categories' => $categoryRepository->findAll(),
         ]);
     }
 
@@ -30,9 +29,8 @@ class HomeController extends AbstractController
     #[Route('/products', name: 'app_products')]
     public function products(ProductRepository $productRepository): Response
     {
-        $products = $productRepository->findAll();
         return $this->render('product/index.html.twig', [
-            'products' => $products,
+            'products' => $productRepository->findAll(),
         ]);
     }
 }

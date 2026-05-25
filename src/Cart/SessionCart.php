@@ -12,55 +12,52 @@ class SessionCart implements CartInterface
 
     public function __construct(
         private RequestStack $requestStack,
-        private ProductRepository $productRepository,
+        private ProductRepository $repo,
     ) {}
 
     public function add(Product $product, int $quantity): void
     {
-        $cart = $this->getRawCart();
+        $panier = $this->getPanier();
         $id = $product->getId();
 
-        if (isset($cart[$id])) {
-            $cart[$id] += $quantity;
-        } else {
-            $cart[$id] = $quantity;
-        }
+        $panier[$id] = ($panier[$id] ?? 0) + $quantity;
 
-        $this->save($cart);
+        $this->sauvegarder($panier);
     }
 
     public function remove(int $productId): void
     {
-        $cart = $this->getRawCart();
-        unset($cart[$productId]);
-        $this->save($cart);
+        $panier = $this->getPanier();
+        unset($panier[$productId]);
+        $this->sauvegarder($panier);
     }
 
     public function getItems(): array
     {
         $items = [];
-        foreach ($this->getRawCart() as $productId => $quantity) {
-            $product = $this->productRepository->find($productId);
-            if ($product) {
-                $items[] = new CartItem($product, $quantity);
-            }
+
+        foreach ($this->getPanier() as $id => $qty) {
+            $product = $this->repo->find($id);
+            if (!$product) continue;
+
+            $items[] = new CartItem($product, $qty);
         }
+
         return $items;
     }
 
     public function clear(): void
     {
-        $this->save([]);
+        $this->sauvegarder([]);
     }
 
-    /** @return array<int, int> */
-    private function getRawCart(): array
+    private function getPanier(): array
     {
         return $this->requestStack->getSession()->get(self::SESSION_KEY, []);
     }
 
-    private function save(array $cart): void
+    private function sauvegarder(array $panier): void
     {
-        $this->requestStack->getSession()->set(self::SESSION_KEY, $cart);
+        $this->requestStack->getSession()->set(self::SESSION_KEY, $panier);
     }
 }

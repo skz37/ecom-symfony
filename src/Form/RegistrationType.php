@@ -19,35 +19,33 @@ class RegistrationType extends AbstractType
     {
         $builder
             ->add('fullName', TextType::class, [
-                'label' => 'Full Name',
+                'label' => 'Nom complet',
                 'constraints' => [
-                    new NotBlank(message: 'Veuillez saisir votre nom complet.'),
-                    new Length(min: 2, max: 255),
+                    new NotBlank(message: 'Le nom est obligatoire.'),
+                    new Length(min: 2),
                 ],
             ])
             ->add('email', EmailType::class, [
-                'label' => 'Email address',
+                'label' => 'Adresse email',
                 'constraints' => [
-                    new NotBlank(message: 'Veuillez saisir un email.'),
+                    new NotBlank(message: 'L\'email est obligatoire.'),
                 ],
             ])
             ->add('plainPassword', RepeatedType::class, [
-                'type' => PasswordType::class,
-                'mapped' => false,
-                'first_options' => ['label' => 'Password'],
-                'second_options' => ['label' => 'Confirm Password'],
-                'invalid_message' => 'Les mots de passe ne correspondent pas.',
-                'constraints' => [
-                    new NotBlank(message: 'Veuillez saisir un mot de passe.'),
-                    new Length(min: 6, minMessage: 'Le mot de passe doit contenir au moins {{ limit }} caractères.'),
+                'type'             => PasswordType::class,
+                'mapped'           => false,
+                'first_options'    => ['label' => 'Mot de passe'],
+                'second_options'   => ['label' => 'Confirmer le mot de passe'],
+                'invalid_message'  => 'Les deux mots de passe ne correspondent pas.',
+                'constraints'      => [
+                    new NotBlank(message: 'Le mot de passe est obligatoire.'),
+                    new Length(min: 6, minMessage: 'Minimum {{ limit }} caractères.'),
                 ],
             ]);
     }
 
     public function configureOptions(OptionsResolver $resolver): void
     {
-        $resolver->setDefaults([
-            'data_class' => User::class,
-        ]);
+        $resolver->setDefaults(['data_class' => User::class]);
     }
 }

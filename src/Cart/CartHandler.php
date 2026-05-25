@@ -12,23 +12,22 @@ class CartHandler
         private CartInterface $cart,
     ) {}
 
-    public function add(Product $product, int $quantity): void
+    public function ajouter(Product $product, int $qty): void
     {
-        $this->cart->add($product, $quantity);
+        $this->cart->add($product, $qty);
     }
 
-    public function remove(int $productId): void
+    public function supprimer(int $id): void
     {
-        $this->cart->remove($productId);
+        $this->cart->remove($id);
     }
 
-    /** @return CartItem[] */
-    public function getItems(): array
+    public function articles(): array
     {
         return $this->cart->getItems();
     }
 
-    public function clear(): void
+    public function vider(): void
     {
         $this->cart->clear();
     }
